@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>与时俱进 | 与时俱进</title><meta name="author" content="luo1854"><meta name="copyright" content="luo1854"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="每日技术精讲 · Embedding 嵌入向量 · 2026-12-19    :root{     --bg:#f6f7fb; --ink:#1f2430; --sub:#5b6472; --line:#e6e9f0;     --card:#ffffff; --accent:#4f46e5; --accent2:#0ea5e9;     --warm:#fff7ed; --warm-">
+<meta property="og:type" content="website">
+<meta property="og:title" content="与时俱进">
+<meta property="og:url" content="https://luo1854.github.io/daily/%E6%AF%8F%E6%97%A5%E6%8A%80%E6%9C%AF%E7%B2%BE%E8%AE%B2-Embedding-2026-12-19.html">
+<meta property="og:site_name" content="与时俱进">
+<meta property="og:description" content="每日技术精讲 · Embedding 嵌入向量 · 2026-12-19    :root{     --bg:#f6f7fb; --ink:#1f2430; --sub:#5b6472; --line:#e6e9f0;     --card:#ffffff; --accent:#4f46e5; --accent2:#0ea5e9;     --warm:#fff7ed; --warm-">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://luo1854.github.io/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-12-19T03:21:14.856Z">
+<meta property="article:modified_time" content="2026-12-19T03:21:14.855Z">
+<meta property="article:author" content="luo1854">
+<meta property="article:tag" content="技术, 思考, AI, 编程">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://luo1854.github.io/img/butterfly-icon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://luo1854.github.io/daily/%E6%AF%8F%E6%97%A5%E6%8A%80%E6%9C%AF%E7%B2%BE%E8%AE%B2-Embedding-2026-12-19.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '与时俱进',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div class="page" id="body-wrap"><header class="not-home-page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">与时俱进</span></a></span><div id="menus"></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日技术精讲 · Embedding 嵌入向量 · 2026-12-19</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --ink:#1f2430; --sub:#5b6472; --line:#e6e9f0;
+    --card:#ffffff; --accent:#4f46e5; --accent2:#0ea5e9;
+    --warm:#fff7ed; --warm-line:#fed7aa; --warm-ink:#9a3412;
+    --code-bg:#1e2430; --code-ink:#e6edf3; --green:#16a34a; --red:#dc2626;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header{background:linear-gradient(135deg,#4f46e5 0%,#0ea5e9 100%);color:#fff;
+    padding:48px 20px 42px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgba(79,70,229,.22);}
+  header .kicker{font-size:13px;letter-spacing:3px;opacity:.85;text-transform:uppercase;}
+  header h1{margin:12px 0 6px;font-size:34px;letter-spacing:1px;}
+  header .en{font-size:16px;opacity:.9;font-weight:500;}
+  header .meta{margin-top:18px;font-size:13px;opacity:.85;}
+  .lead{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:14px;padding:20px 24px;margin:30px 0;font-size:17px;box-shadow:0 4px 14px rgba(30,40,60,.05);}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 26px;margin:18px 0;box-shadow:0 4px 14px rgba(30,40,60,.05);}
+  h2{font-size:21px;margin:0 0 14px;display:flex;align-items:center;gap:12px;}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+    background:var(--accent);color:#fff;border-radius:9px;font-size:15px;flex:0 0 auto;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent);}
+  p{margin:10px 0;}
+  ul,ol{margin:10px 0;padding-left:22px;}
+  li{margin:6px 0;}
+  strong{color:#0f172a;}
+  code{background:#eef1f7;color:#b91c1c;padding:2px 6px;border-radius:6px;font-size:14px;
+    font-family:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;
+    overflow-x:auto;font-size:14px;line-height:1.65;margin:14px 0;
+    font-family:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;}
+  pre code{background:none;color:inherit;padding:0;}
+  .cmt{color:#8b98a9;} .kw{color:#c084fc;} .str{color:#7dd3fc;} .fn{color:#facc15;} .numc{color:#f0a35e;}
+  .analogy{background:var(--warm);border:1px solid var(--warm-line);border-radius:14px;padding:20px 24px;}
+  .analogy h2 .num{background:var(--warm-ink);}
+  .analogy strong{color:var(--warm-ink);}
+  .flow{background:#fbfcfe;border:1px dashed var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center;}
+  .tag{display:inline-block;background:#eef2ff;color:var(--accent);border-radius:20px;
+    padding:3px 12px;font-size:13px;font-weight:600;margin:2px 4px;}
+  .tag.static{background:#ecfeff;color:#0e7490;}
+  .tag.ctx{background:#fef3c7;color:#a16207;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+  .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfdff;}
+  .box h4{margin:0 0 6px;font-size:15px;}
+  .good h4{color:var(--green);} .bad h4{color:var(--red);}
+  .quote{border-left:4px solid var(--accent2);background:#f0f9ff;padding:12px 18px;border-radius:0 10px 10px 0;margin:14px 0;}
+  .out{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:10px;padding:10px 16px;font-family:"SF Mono",Consolas,monospace;font-size:14px;margin:10px 0;}
+  .formula{background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;border-radius:10px;padding:12px 18px;font-family:"SF Mono",Consolas,monospace;font-size:15px;margin:12px 0;text-align:center;}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:36px;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}header h1{font-size:26px;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">每日技术精讲 · Day 4</div>
+  <h1>Embedding</h1>
+  <div class="en">嵌入向量 · 把"意思"变成"坐标"</div>
+  <div class="meta">AI 领域 &nbsp;|&nbsp; 2026-12-19 &nbsp;|&nbsp; 约 8 分钟</div>
+</header>
+
+<div class="wrap">
+
+  <div class="lead">
+    <strong>一句话定义：</strong>Embedding（嵌入 / 向量化）就是把"东西"——一个词、一句话、一张图、一个用户、一个商品——映射成一串固定长度的数字（向量），让<strong>语义或行为相近的东西，这串数字也挨得很近</strong>。人话版：把"意思"翻译成"坐标"。
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>为什么重要</h2>
+    <p>计算机天生只认数字，不认识"苹果"和"香蕉"都是水果。过去我们给词编号（one-hot / ID），<code>苹果=1</code>、<code>香蕉=2</code>，可 1 和 2 在数学上没有"很像"的含义——关键词匹配因此永远理解不了"买水果"和"来点苹果"是一回事。</p>
+    <p>Embedding 换了个思路：不给你一个孤零零的编号，而是给你一个<strong>几百维的坐标</strong>。语义相近，坐标就近。于是"相似"第一次变成了可以计算的"距离"。它是语义搜索、推荐系统、RAG、大模型的共同底座——前两天讲的 <strong>RAG</strong>，第一步"把文档切片存进向量库"，存的那些向量就是 Embedding。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>核心原理</h2>
+    <p>核心思想来自语言学家的一句老话：<strong>"观其伴而知其言"</strong>（You shall know a word by the company it keeps）——一个词的意思，由它周围经常出现的词决定。经常和"香蕉、橘子、水果"一起出现的"苹果"，大概率是水果；经常和"手机、发布会、库克"一起出现的"苹果"，大概率是公司。</p>
+
+    <h3>Word2Vec：用"猜词"这个任务，把向量练出来</h3>
+    <p>怎么把词变成向量？最经典的 Word2Vec 用的是一个聪明的自监督任务——<strong>Skip-gram</strong>：拿中心词去预测它周围的词。模型里藏着两张向量表，训练的过程就是不断调整它们，让"该挨近的词点积变大、不相干的词点积变小"。训练完成后，那张表就是"词 → 向量"的字典。</p>
+
+    <div class="flow">
+      <svg viewBox="0 0 720 300" width="100%" height="300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <g font-family="-apple-system,PingFang SC,sans-serif">
+          <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2430">词向量空间（投影到 2 维示意）：语义相近 → 坐标挨得近</text>
+          <!-- axes -->
+          <line x1="70" y1="255" x2="690" y2="255" stroke="#cbd5e1" stroke-width="2" marker-end="url(#arrow2)"/>
+          <line x1="70" y1="255" x2="70" y2="45" stroke="#cbd5e1" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="676" y="278" font-size="11" fill="#94a3b8">维度 1</text>
+          <text x="30" y="60" font-size="11" fill="#94a3b8">维度 2</text>
+          <!-- fruit cluster -->
+          <ellipse cx="185" cy="200" rx="95" ry="55" fill="#dcfce7" opacity=".7"/>
+          <circle cx="150" cy="205" r="6" fill="#16a34a"/><text x="160" y="210" font-size="13" fill="#14532d">苹果</text>
+          <circle cx="205" cy="225" r="6" fill="#16a34a"/><text x="215" y="230" font-size="13" fill="#14532d">香蕉</text>
+          <circle cx="205" cy="180" r="6" fill="#16a34a"/><text x="215" y="185" font-size="13" fill="#14532d">橘子</text>
+          <circle cx="140" cy="165" r="6" fill="#16a34a"/><text x="150" y="170" font-size="13" fill="#14532d">水果</text>
+          <text x="185" y="245" font-size="12" font-weight="600" fill="#166534">🍎 水果一族</text>
+          <!-- tech cluster -->
+          <ellipse cx="545" cy="110" rx="105" ry="55" fill="#dbeafe" opacity=".7"/>
+          <circle cx="510" cy="115" r="6" fill="#2563eb"/><text x="520" y="120" font-size="13" fill="#1e3a8a">苹果公司</text>
+          <circle cx="575" cy="135" r="6" fill="#2563eb"/><text x="585" y="140" font-size="13" fill="#1e3a8a">iPhone</text>
+          <circle cx="575" cy="90" r="6" fill="#2563eb"/><text x="585" y="95" font-size="13" fill="#1e3a8a">库克</text>
+          <circle cx="510" cy="70" r="6" fill="#2563eb"/><text x="520" y="75" font-size="13" fill="#1e3a8a">发布会</text>
+          <text x="545" y="155" font-size="12" font-weight="600" fill="#1d4ed8">📱 科技一族</text>
+          <!-- ambiguous apple -->
+          <circle cx="360" cy="160" r="8" fill="#dc2626"/>
+          <text x="340" y="185" font-size="13" font-weight="700" fill="#b91c1c">"苹果"</text>
+          <line x1="352" y1="166" x2="255" y2="195" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="368" y1="156" x2="500" y2="120" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="360" y="52" font-size="12" fill="#9a3412">同一个词，落点取决于上下文（现代上下文 Embedding 能区分）</text>
+        </g>
+      </svg>
+    </div>
+
+    <h3>训练本质（Skip-gram 极简伪代码）</h3>
+    <pre><code><span class="cmt"># V: 输入向量表   U: 输出向量表   两者都是 词 → d 维向量</span>
+<span class="kw">for</span> 句子 <span class="kw">in</span> 语料:
+  <span class="kw">for</span> 中心词 w, 上下文词 c <span class="kw">in</span> 滑动窗口(句子):
+    score = <span class="fn">dot</span>(V[w], U[c])        <span class="cmt"># 两个向量点积 = 相似度打分</span>
+    loss  = -<span class="fn">log</span>(<span class="fn">sigmoid</span>(score))  <span class="cmt"># 拉近真上下文 w↔c</span>
+    <span class="kw">for</span> 噪音词 n:  <span class="cmt"># 负采样：推远不相干的词</span>
+      loss += -<span class="fn">log</span>(<span class="fn">sigmoid</span>(-<span class="fn">dot</span>(V[w], U[n])))
+    V[w], U[c], U[n] <span class="cmt">-=</span> lr * <span class="fn">梯度</span>(loss)  <span class="cmt"># 调整向量</span>
+
+<span class="cmt"># 训练结束，V 就是"词 → 向量"字典，直接查表：</span>
+vec = V[<span class="str">"苹果"</span>]   <span class="cmt"># 一个 300 维（或 768/1536 维）的数字数组</span></code></pre>
+    <p>训练完会涌现出神奇的<strong>类比运算</strong>：<span class="tag">经典</span> <code>vec("国王") - vec("男人") + vec("女人") ≈ vec("王后")</code>——语义关系被编码成了向量空间里的方向。</p>
+
+    <h3>怎么衡量"像不像"？余弦相似度</h3>
+    <div class="formula">cos(θ) = (A · B) / (|A| × |B|) &nbsp;&nbsp;→&nbsp;&nbsp; 越接近 1 越相似，接近 0 无关</div>
+    <p>只看方向、不看长度，所以长短文本都能公平比较。向量库检索时，本质就是在几百万个向量里找余弦相似度最高的那几个（这个"找最近邻"的活儿，留给明天讲的向量数据库）。</p>
+
+    <h3>Embedding 的三代演进</h3>
+    <ul>
+      <li><span class="tag static">静态词向量</span> Word2Vec / GloVe：一个词只有一个向量，<strong>分不清"苹果"的水果/公司义</strong>。</li>
+      <li><span class="tag ctx">上下文相关</span> ELMo / BERT：同一个词在不同句子里向量不同，解决了多义词。</li>
+      <li><span class="tag ctx">句向量 / 通用</span> sentence-BERT、OpenAI <code>text-embedding-3</code>、BGE、M3E：直接把整句话压成一个向量，RAG 和语义搜索的主力。</li>
+    </ul>
+  </section>
+
+  <section class="analogy">
+    <h2><span class="num">3</span>生活化类比</h2>
+    <p>把 Embedding 想象成给地球上的每个地方发一组<strong>经纬度</strong>。</p>
+    <p>以前我们给词编号，就像给每个城市发一个<strong>学号</strong>：北京=1、上海=2、广州=3。学号 1 和 2 相邻，不代表北京和上海"很像"——学号只是编号，没有意义。</p>
+    <p>Embedding 换成经纬度：北京是 <code>(39.9, 116.4)</code>，天津是 <code>(39.1, 117.2)</code>，两地坐标一算就发现"很近"，因为地理上本来就近。于是"找离北京近的城市"变成了"找坐标距离小的点"。Embedding 就是给"苹果""香蕉""iPhone"每个词发一组<strong>几百维的经纬度</strong>——人眼看不懂这些维度，但数学上，"坐标近 = 意思像"完全成立。</p>
+    <p>而现代上下文 Embedding 更聪明：它给水果场景的"苹果"和科技场景的"苹果"发<strong>两组不同的坐标</strong>——就像"苹果"这个词本身，落在了地图上两个不同的地方。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>代码 / 实战示例</h2>
+    <p>一个最小可用的<strong>语义搜索</strong>：查询"库克的新手机"，看它更匹配哪句话。注意两句话里都有"苹果"，但意思完全不同。</p>
+    <pre><code><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+client = OpenAI()
+
+docs = [
+  <span class="str">"我今天买了一个苹果，又甜又脆"</span>,      <span class="cmt"># 水果</span>
+  <span class="str">"苹果公司发布了新款 iPhone"</span>,        <span class="cmt"># 公司</span>
+]
+
+<span class="kw">def</span> <span class="fn">embed</span>(texts):
+  resp = client.embeddings.<span class="fn">create</span>(
+    model=<span class="str">"text-embedding-3-small"</span>, input=texts
+  )
+  v = np.array([d.embedding <span class="kw">for</span> d <span class="kw">in</span> resp.data])  <span class="cmt"># 每个文本 → 向量</span>
+  <span class="kw">return</span> v / np.linalg.<span class="fn">norm</span>(v, axis=<span class="numc">1</span>, keepdims=<span class="kw">True</span>)  <span class="cmt"># 归一化</span>
+
+doc_vecs = <span class="fn">embed</span>(docs)
+q_vec    = <span class="fn">embed</span>([<span class="str">"库克的新手机"</span>])[<span class="numc">0</span>]
+
+scores = doc_vecs @ q_vec   <span class="cmt"># 归一化后，点积 == 余弦相似度</span>
+best   = np.<span class="fn">argmax</span>(scores)
+<span class="fn">print</span>(docs[best], <span class="str">"→ 相似度"</span>, scores[best])</code></pre>
+    <div class="out">输出：苹果公司发布了新款 iPhone → 相似度 0.79（远高于水果那句）</div>
+    <div class="quote">
+      <strong>关键点：</strong>查询里一个"苹果"都没写，却准确命中了"苹果公司"那句——靠的就是 Embedding 把"库克、新手机"和"苹果公司、iPhone"放到了向量空间的同一片区域。这就是关键词匹配做不到、语义检索轻松做到的事。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>面试 &amp; 工作怎么说</h2>
+    <h3>面试回答要点（按这个顺序说，层次感立刻出来）</h3>
+    <ol>
+      <li>先定性：Embedding 把离散对象映射成低维稠密向量，语义相近则向量相近，把"相似度"变成可计算的"距离"。</li>
+      <li>说原理：基于分布式假设；Word2Vec 用 Skip-gram / CBOW 的自监督任务学出向量，余弦相似度衡量。</li>
+      <li>加分点：静态词向量 vs 上下文相关；一句话压成句向量；和 RAG、推荐系统的关系；<code>king-man+woman≈queen</code> 类比运算。</li>
+    </ol>
+    <h3>工作中的坑</h3>
+    <div class="grid">
+      <div class="box bad"><h4>✕ 别这么做</h4>
+        <ul>
+          <li>查询用一个模型、文档用另一个模型 → 向量空间不一致，结果全乱</li>
+          <li>超长文本直接塞进去 → 超过 token 上限被静默截断</li>
+          <li>不算相似度阈值，召回一堆不相干内容污染回答（RAG 尤甚）</li>
+        </ul>
+      </div>
+      <div class="box good"><h4>✓ 应该这么做</h4>
+        <ul>
+          <li>全流程统一同一个 embedding 模型，换模型要全量重建索引</li>
+          <li>长文本先切片再 embed；选对中文/多语言模型（BGE、M3E、text-embedding-3）</li>
+          <li>设相似度阈值 + 关键词/向量混合检索；按需用 <code>dimensions</code> 降维省成本</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>延伸一词 · 留个念想</h2>
+    <p>当向量多到几百万、上亿条，"找最相似的几个"就不能暴力两两比对（O(n) 太慢）。<strong>向量数据库</strong>（Milvus、Pinecone、pgvector）用 <strong>HNSW</strong> 这类近似最近邻（ANN）索引，把检索压到毫秒级——这就是 RAG 能实时回答企业知识库问题的幕后功臣。</p>
+    <div class="quote">
+      <strong>思考题：</strong>为什么向量相似度检索不能用数据库的普通 B+ 树索引来做？提示：想想一维排序和高维空间的区别，以及一个叫"<strong>维度灾难</strong>"（curse of dimensionality）的词。想明白这个，你就摸到向量数据库的门槛了。
+    </div>
+    <p style="color:var(--sub);font-size:14px;">明天候选：向量数据库 / HNSW 近似最近邻 / ANN 索引原理。</p>
+  </section>
+
+  <footer>每日技术精讲 · 用碎片时间，把复杂概念讲成聊天 · 2026-12-19</footer>
+</div>
+</body>
+</html>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">luo1854</div><div class="author-info-description">记录技术与思考</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/19/%E6%AF%8F%E6%97%A5%E6%8A%80%E6%9C%AF%E7%B2%BE%E8%AE%B2-Embedding-2026-12-19/" title="每日技术精讲｜嵌入向量 Embedding">每日技术精讲｜嵌入向量 Embedding</a><time datetime="2026-12-19T00:00:00.000Z" title="发表于 2026-12-19 08:00:00">2026-12-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/17/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" title="我的第一篇博客">我的第一篇博客</a><time datetime="2026-12-17T12:05:28.000Z" title="发表于 2026-12-17 20:05:28">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/16/hello-world/" title="Hello World">Hello World</a><time datetime="2026-12-16T14:34:48.007Z" title="发表于 2026-12-16 22:34:48">2026-12-16</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%8A%80%E6%9C%AF%E7%B2%BE%E8%AE%B2/"><span class="card-category-list-name">技术精讲</span><span class="card-category-list-count">1</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E6%8A%80%E6%9C%AF%E7%B2%BE%E8%AE%B2/" style="font-size: 1.1em; color: #999">技术精讲</a> <a href="/tags/AI/" style="font-size: 1.1em; color: #999">AI</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              十二月 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">3</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-19T03:21:23.852Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By luo1854</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
